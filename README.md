@@ -1,5 +1,7 @@
 # AB-key Extension
 
+**[Latest release](https://github.com/AfricanBear/AB-key/releases/latest)** · [what's new](#releases)
+
 ![A+B key hotkeys: a keyboard with the eleven Alt keys labelled, and the A+B key panel listing what each one does](docs/images/hotkeys.png)
 
 Chrome (and Opera) Manifest V3 extension that adds hotkeys and small improvements to
