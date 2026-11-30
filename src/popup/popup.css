@@ -231,3 +231,43 @@ html.is-detached .popup-shell {
 html.is-detached .panel-detach-btn {
   display: none;
 }
+
+/* Hotkey groups: Panels, Model, General, Navigation (src/popup/popup-rows.js). */
+.hotkey-group + .hotkey-group {
+  margin-top: 10px;
+}
+
+/* Navigation: one row, the sections wrap under the label and the key range. */
+.hotkey-row--nav {
+  flex-wrap: wrap;
+  row-gap: 6px;
+}
+
+.nav-items {
+  flex-basis: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.nav-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.nav-item-key {
+  font-family: Consolas, "Cascadia Mono", monospace;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--kbd-bg);
+  border: 1px solid var(--kbd-border);
+  border-radius: 4px;
+  padding: 0 4px;
+}

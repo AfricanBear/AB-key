@@ -235,6 +235,10 @@ CI (`.github/workflows/ci.yml`) runs `scripts/validate.ps1`, `npm test` and `scr
 
 ## Releases
 
+### v1.9.0
+
+- **A+B key panel in groups.** Hotkeys are listed under Panels (Alt+1–5), Model, General and Navigation. The nine "Go to …" rows are one Navigation row: "Go to section · Alt+Shift+1–6" with the numbered section names under it. Alt+A is shown as "Add variable".
+
 ### v1.8.3
 
 - **Fix: client name in the tab title.** Abacum moved the client logo to the organization switcher at the bottom of the left nav, and the title picked up an emoji icon instead of the client name (e.g. "⏲️ | Business P&L - Spaces - Abacum"). The name now comes from that switcher.
