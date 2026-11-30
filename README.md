@@ -1,5 +1,7 @@
 # AB-key Extension
 
+![A+B key hotkeys: a keyboard with the eleven Alt keys labelled, and the A+B key panel listing what each one does](docs/images/hotkeys.png)
+
 Chrome (and Opera) Manifest V3 extension that adds hotkeys and small improvements to
 [Abacum](https://app.abacum.io). It runs only on `*.abacum.io` pages. Not published in the Chrome
 Web Store: install it unpacked (see [Install](#install-chrome)).
