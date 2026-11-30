@@ -235,6 +235,10 @@ CI (`.github/workflows/ci.yml`) runs `scripts/validate.ps1`, `npm test` and `scr
 
 ## Releases
 
+### v1.10.0
+
+- **Reload hint after Save.** When Save on the Options page turns a feature on or off, a bar under Save lists those features and offers **Reload Abacum tabs** (asks first: unsaved changes in Abacum are lost). Tips and diagnostics apply without a reload, so they show no hint. × hides the bar.
+
 ### v1.9.0
 
 - **A+B key panel in groups.** Hotkeys are listed under Panels (Alt+1–5), Model, General and Navigation. The nine "Go to …" rows are one Navigation row: "Go to section · Alt+Shift+1–6" with the numbered section names under it. Alt+A is shown as "Add variable".

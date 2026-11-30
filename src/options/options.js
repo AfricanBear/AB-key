@@ -1,5 +1,5 @@
 import { CONFIG_KEY, lintConfig, migrateConfig, validateConfigShape } from "../shared/config-schema.js";
-import { flagsFromText, setFlagInText } from "./config-form.js";
+import { flagsFromText, flagsNeedingReload, setFlagInText } from "./config-form.js";
 import { diffForm } from "./dirty-state.js";
 import { GUIDE_KEY } from "../shared/guide-state.js";
 
@@ -122,9 +122,48 @@ function setWarnings(message, warnings) {
   statusEl.classList.add("is-warn");
 }
 
+// --- Reload hint: features open Abacum tabs pick up only after a page reload ---
+const ABACUM_TABS = "*://*.abacum.io/*"; // covered by host_permissions, so no "tabs" permission
+const reloadHint = document.getElementById("reloadHint");
+const reloadHintFeatures = document.getElementById("reloadHintFeatures");
+let tabFlags = null; // flags the open Abacum tabs run with: as stored when this page opened or tabs were reloaded
+let storedFlags = null; // flags as last loaded or saved
+
+const flagsOf = (config) => Object.fromEntries(flagIds.map((id) => [id, config[id] === true]));
+const toggleLabel = (id) =>
+  document.getElementById(id)?.closest(".toggle-row")?.querySelector(".toggle-text")?.textContent.trim() || id;
+
+function refreshReloadHint() {
+  const ids = flagsNeedingReload(tabFlags, storedFlags, flagIds);
+  reloadHintFeatures.textContent = ids.map(toggleLabel).join("; ");
+  reloadHint.hidden = ids.length === 0;
+}
+
+function settleReloadHint() {
+  tabFlags = storedFlags;
+  reloadHint.hidden = true;
+}
+
+async function reloadAbacumTabs() {
+  const tabs = await chrome.tabs.query({ url: ABACUM_TABS });
+  if (!tabs.length) {
+    settleReloadHint();
+    setStatus("No Abacum tabs are open. The changes apply when Abacum is opened.");
+    return;
+  }
+  const count = `${tabs.length} Abacum tab${tabs.length === 1 ? "" : "s"}`;
+  if (!confirm(`Reload ${count}? Unsaved changes in Abacum (for example a model not saved yet) will be lost.`)) return;
+  await Promise.all(tabs.map((tab) => chrome.tabs.reload(tab.id)));
+  settleReloadHint();
+  setStatus(`Reloaded ${count}.`);
+}
+
 async function loadConfig() {
   const raw = await chrome.storage.local.get(CONFIG_KEY);
   const config = migrateConfig(raw[CONFIG_KEY]);
+  storedFlags = flagsOf(config);
+  tabFlags ??= storedFlags;
+  refreshReloadHint();
   configText.value = JSON.stringify(config, null, 2);
   showFlags(configText.value);
   takeBaseline();
@@ -139,6 +178,8 @@ async function saveConfig() {
     configText.value = JSON.stringify(migrated, null, 2);
     showFlags(configText.value);
     takeBaseline();
+    storedFlags = flagsOf(migrated);
+    refreshReloadHint();
     const warnings = lintConfig(migrated);
     if (warnings.length) setWarnings("Configuration saved, but some hotkeys will not work:", warnings);
     else setStatus("Configuration saved.");
@@ -200,6 +241,10 @@ document.getElementById("resetGuideBtn").addEventListener("click", () =>
 document.getElementById("resetDatasetColumnsBtn").addEventListener("click", () =>
   resetDatasetColumns().catch((error) => setStatus(`Reset failed: ${error.message}`, true))
 );
+document.getElementById("reloadTabsBtn").addEventListener("click", () =>
+  reloadAbacumTabs().catch((error) => setStatus(`Reload failed: ${error.message}`, true))
+);
+document.getElementById("reloadHintCloseBtn").addEventListener("click", settleReloadHint);
 document.getElementById("reloadBtn").addEventListener("click", loadConfig);
 saveBtn.addEventListener("click", saveConfig);
 document.getElementById("exportBtn").addEventListener("click", exportConfig);

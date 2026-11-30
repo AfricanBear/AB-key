@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { diffForm } from "../src/options/dirty-state.js";
-import { flagsFromText, parseConfigText, setFlagInText } from "../src/options/config-form.js";
+import { RELOAD_FREE_FLAGS, changedFlags, flagsFromText, flagsNeedingReload, parseConfigText, setFlagInText } from "../src/options/config-form.js";
 import { createDefaultConfig } from "../src/shared/config-schema.js";
 
 const read = (path) => fs.readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
@@ -183,4 +183,36 @@ test("manifest has no browser command; nothing sends EXECUTE_ACTION or stores lo
     assert.doesNotMatch(read(file), /EXECUTE_ACTION|chrome\.commands|appendLog/, file);
   }
   assert.match(read("src/background/service-worker.js"), /chrome\.storage\.local\.remove\(LEGACY_LOG_KEY\)/);
+});
+
+// --- Reload hint after Save -------------------------------------------------
+
+test("changedFlags: lists flags whose value differs, in flagIds order", () => {
+  const ids = ["a", "b", "c"];
+  assert.deepEqual(changedFlags({ a: true, b: false, c: true }, { a: true, b: true, c: false }, ids), ["b", "c"]);
+  assert.deepEqual(changedFlags({ a: true }, { a: true, b: false }, ids), [], "missing counts as false");
+  assert.deepEqual(changedFlags(null, { a: true }, ids), []);
+});
+
+test("flagsNeedingReload: guide and diagnostics flags apply without a reload", () => {
+  const ids = ["lightThemeNavEnabled", ...RELOAD_FREE_FLAGS];
+  const before = Object.fromEntries(ids.map((id) => [id, false]));
+  const after = Object.fromEntries(ids.map((id) => [id, true]));
+  assert.deepEqual(flagsNeedingReload(before, after, ids), ["lightThemeNavEnabled"]);
+  assert.deepEqual(flagsNeedingReload(before, { ...before, guideEnabled: true }, ids), []);
+});
+
+test("Options: the reload hint sits in the sticky header, hidden until Save changes features", () => {
+  const html = read("src/options/options.html");
+  assert.match(html, /<header class="page-header">[\s\S]*?<div id="reloadHint"[^>]*\bhidden\b[\s\S]*?<\/header>/);
+  assert.match(html, /id="reloadTabsBtn"/);
+  assert.match(html, /id="reloadHintCloseBtn"/);
+  const js = read("src/options/options.js");
+  assert.match(js, /flagsNeedingReload\(tabFlags, storedFlags, flagIds\)/);
+  assert.match(js, /chrome\.tabs\.query\(\{ url: ABACUM_TABS \}\)/);
+  assert.match(js, /const ABACUM_TABS = "\*:\/\/\*\.abacum\.io\/\*"/);
+  assert.match(js, /if \(!confirm\(/, "asks before reloading tabs");
+  assert.match(js, /chrome\.tabs\.reload\(/);
+  const manifest = JSON.parse(read("manifest.json"));
+  assert.ok(manifest.host_permissions.includes("*://*.abacum.io/*"), "tabs.query by url needs the host permission");
 });
