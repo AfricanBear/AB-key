@@ -1,6 +1,7 @@
-import { CONFIG_KEY, isNavActionId, isRailActionId, migrateConfig } from "../shared/config-schema.js";
+import { CONFIG_KEY, migrateConfig } from "../shared/config-schema.js";
+import { buildGroups } from "./popup-rows.js";
 
-const hotkeyList = document.getElementById("hotkeyList");
+const hotkeyGroups = document.getElementById("hotkeyGroups");
 const emptyState = document.getElementById("emptyState");
 const optionsButton = document.getElementById("optionsButton");
 const detachButton = document.getElementById("detachButton");
@@ -33,58 +34,6 @@ function parseRailLabels(raw) {
   } catch {
     return null;
   }
-}
-
-const POPUP_LABEL_OVERRIDES = {
-  "action.bulkDimensions": "Edit Dimensions",
-  "action.addCreate": "Context: Add + Create variable"
-};
-
-function railRowLabel(action) {
-  const position = action.locatorProfile?.toolbarRail?.position;
-  if (!railLabels) return `Rail button ${position}`;
-  const label = railLabels[position - 1];
-  if (label === undefined) return null; // no such button on this page
-  return label || `Rail button ${position}`;
-}
-
-function navRowLabel(action) {
-  const position = action.locatorProfile?.sidebarNav?.position;
-  if (!navLabels) return `Navigation link ${position}`;
-  const label = navLabels[position - 1];
-  if (label === undefined) return null; // fewer links on this page
-  return `Go to ${label || `link ${position}`}`;
-}
-
-function shortLabel(action) {
-  if (!action) return "Action";
-  if (POPUP_LABEL_OVERRIDES[action.actionId]) {
-    return POPUP_LABEL_OVERRIDES[action.actionId];
-  }
-  if (!action.label) return "Action";
-  const trimmed = action.label.replace(/^Open\s+/i, "").trim();
-  return trimmed.split(/\s+/).slice(0, 2).join(" ");
-}
-
-function formatHotkey(key) {
-  return key
-    .split("+")
-    .map((part) => {
-      if (part.length === 1) return part.toUpperCase();
-      return part.charAt(0).toUpperCase() + part.slice(1);
-    })
-    .join("+");
-}
-
-function hostMatches(bindingHosts, hostname) {
-  const allowed = bindingHosts || ["*"];
-  if (allowed.includes("*")) return true;
-  return allowed.some((entry) => hostname === entry || hostname.endsWith(`.${entry}`));
-}
-
-function pathMatches(bindingPaths, pathname) {
-  if (!Array.isArray(bindingPaths) || !bindingPaths.length || pathname === null) return true;
-  return bindingPaths.some((prefix) => pathname.startsWith(prefix));
 }
 
 function escapeHtml(text) {
@@ -188,42 +137,54 @@ async function popOut() {
 
 function render() {
   if (!currentConfig) return;
-  renderBindings(currentConfig.hotkeys || [], currentConfig.actions || [], panelHostname, panelPathname);
+  renderGroups(
+    buildGroups({
+      hotkeys: currentConfig.hotkeys || [],
+      actions: currentConfig.actions || [],
+      hostname: panelHostname,
+      pathname: panelPathname,
+      railLabels,
+      navLabels
+    })
+  );
 }
 
-function renderBindings(hotkeys, actions, hostname, pathname) {
-  hotkeyList.replaceChildren();
-  const actionById = new Map(actions.map((a) => [a.actionId, a]));
-  const rows = hotkeys
-    .filter((binding) => hostMatches(binding.hosts, hostname) && pathMatches(binding.paths, pathname))
-    .map((binding) => {
-      const action = actionById.get(binding.actionId);
-      if (!action || !action.enabled) return null;
-      const label = isRailActionId(action.actionId)
-        ? railRowLabel(action)
-        : isNavActionId(action.actionId)
-          ? navRowLabel(action)
-          : shortLabel(action);
-      if (!label) return null;
-      return {
-        label,
-        hotkey: formatHotkey(binding.key)
-      };
-    })
-    .filter(Boolean);
-
-  if (!rows.length) {
-    emptyState.hidden = false;
-  } else {
-    emptyState.hidden = true;
-    for (const row of rows) {
-      const li = document.createElement("li");
-      li.className = "hotkey-row";
-      li.innerHTML = `<span class="hotkey-label">${escapeHtml(row.label)}</span><kbd class="hotkey-kbd">${escapeHtml(row.hotkey)}</kbd>`;
-      hotkeyList.appendChild(li);
-    }
+function hotkeyRow(row) {
+  const li = document.createElement("li");
+  li.className = "hotkey-row";
+  li.innerHTML = `<span class="hotkey-label">${escapeHtml(row.label)}</span>`;
+  if (row.hotkey) li.insertAdjacentHTML("beforeend", `<kbd class="hotkey-kbd">${escapeHtml(row.hotkey)}</kbd>`);
+  if (!row.items) return li;
+  // Navigation: one row, the sections with their digits (or full keys) under it.
+  li.classList.add("hotkey-row--nav");
+  const items = document.createElement("ul");
+  items.className = "nav-items";
+  for (const item of row.items) {
+    const entry = document.createElement("li");
+    entry.className = "nav-item";
+    entry.innerHTML = `<kbd class="nav-item-key">${escapeHtml(item.key)}</kbd>${escapeHtml(item.name)}`;
+    items.appendChild(entry);
   }
+  li.appendChild(items);
+  return li;
+}
 
+function renderGroups(groups) {
+  hotkeyGroups.replaceChildren();
+  emptyState.hidden = groups.length > 0;
+  for (const group of groups) {
+    const section = document.createElement("section");
+    section.className = "hotkey-group";
+    section.dataset.group = group.id;
+    const title = document.createElement("h2");
+    title.className = "section-label";
+    title.textContent = group.title;
+    const list = document.createElement("ul");
+    list.className = "hotkey-list";
+    for (const row of group.rows) list.appendChild(hotkeyRow(row));
+    section.append(title, list);
+    hotkeyGroups.appendChild(section);
+  }
   syncPanelHeight();
 }
 
