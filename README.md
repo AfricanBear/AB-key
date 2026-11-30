@@ -235,6 +235,10 @@ CI (`.github/workflows/ci.yml`) runs `scripts/validate.ps1`, `npm test` and `scr
 
 ## Releases
 
+### v1.10.0
+
+- **Reload hint after Save.** When Save on the Options page turns a feature on or off, a bar under Save lists those features and offers **Reload Abacum tabs** (asks first: unsaved changes in Abacum are lost). Tips and diagnostics apply without a reload, so they show no hint. × hides the bar.
+
 ### v1.8.3
 
 - **Fix: client name in the tab title.** Abacum moved the client logo to the organization switcher at the bottom of the left nav, and the title picked up an emoji icon instead of the client name (e.g. "⏲️ | Business P&L - Spaces - Abacum"). The name now comes from that switcher.

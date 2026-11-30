@@ -25,6 +25,20 @@ export function flagsFromText(text, flagIds) {
   return Object.fromEntries(flagIds.map((id) => [id, config[id] === true]));
 }
 
+// Flags that take effect in open tabs by themselves: no "reload Abacum tabs" hint for them.
+export const RELOAD_FREE_FLAGS = ["guideEnabled", "guideOnlyNew", "diagnosticsEnabled"];
+
+/** Flag ids (in flagIds order) whose value differs; [] if either map is missing. */
+export function changedFlags(before, after, flagIds) {
+  if (!before || !after) return [];
+  return flagIds.filter((id) => Boolean(before[id]) !== Boolean(after[id]));
+}
+
+/** Changed flags that need open Abacum tabs to be reloaded. */
+export function flagsNeedingReload(before, after, flagIds) {
+  return changedFlags(before, after, flagIds).filter((id) => !RELOAD_FREE_FLAGS.includes(id));
+}
+
 /** JSON text with one flag set; null if the text is not a JSON object. */
 export function setFlagInText(text, flagId, value) {
   const parsed = parseConfigText(text);

@@ -17,6 +17,14 @@
           </div>
         </div>
         <button type="button" id="saveBtn" class="btn btn-primary">Save</button>
+        <!-- Shown after Save changed features that open Abacum tabs pick up only on reload. -->
+        <div id="reloadHint" class="reload-hint" role="status" hidden>
+          <span class="reload-hint-text">
+            Reload open Abacum tabs to apply: <span id="reloadHintFeatures"></span>
+          </span>
+          <button type="button" id="reloadTabsBtn" class="btn btn-toolbar">Reload Abacum tabs</button>
+          <button type="button" id="reloadHintCloseBtn" class="reload-hint-close" aria-label="Hide" title="Hide">×</button>
+        </div>
       </header>
 
       <section class="card">
