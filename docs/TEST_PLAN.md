@@ -57,6 +57,9 @@ When changing the config schema, add a migration test to `tests/config-migration
   - Click ⧉ again from another tab: the open window is focused, no second window.
   - Move / widen the window, close it, pop out again: it opens at the same place and width.
 - Tab title: on any Abacum page the tab reads "<client> | <page> - Abacum", with the client name from the organization switcher at the bottom left (not an emoji or icon name); it updates on in-app navigation.
+- A+B key panel groups (v1.9.0): headings Panels, Model, General, Navigation in this order; empty groups hidden.
+  - Model page: Model lists Save, Edit Dimensions, Add variable (Alt+A), Rename, Duplicate, Delete variable, AI description.
+  - Dataset page: Model shows only Save; Navigation is the last group, one row.
 - Options reload hint (v1.10.0):
   - Turn Light theme nav on/off and Save: a bar under Save reads "Reload open Abacum tabs to apply: Light theme nav".
   - Only Show tips / Only new features / diagnostics changed: no bar.
@@ -111,7 +114,7 @@ When changing the config schema, add a migration test to `tests/config-migration
   - Alt+Shift+1 Spaces, 2 Models, 3 Versions, 4 Dimensions, 5 Datasets, 6 Integrations (order as in the sidebar after Library).
   - Alt+Shift+7–9 do nothing while there are only six links; "More" is never opened.
   - With a physical keyboard: Alt+Shift does not switch the Windows input language instead.
-  - A+B key panel lists "Go to Spaces" … "Go to Integrations".
+  - A+B key panel: one Navigation row "Go to section · Alt+Shift+1–6" with "1 Spaces … 6 Integrations" under it (no "More").
   - Hovering a numbered link shows "Models · Alt+Shift+2" etc.; Library, More, Help & support tooltips are unchanged.
 - Alt+Q: opens the AI chat; pressed again (also with the cursor in the chat input) closes it.
 - Alt+H: opens Abacum Academy in a new tab; the Help & support menu does not stay open.
