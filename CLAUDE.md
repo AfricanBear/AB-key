@@ -51,6 +51,8 @@ Abacum releases.
   (models: `toolbar-rail-button-module-info|settings|dimensions|activity`).
   Models: Info, Settings, Dimensions, Activity. Datasets: Info, Scheduler, Transform, Data usage,
   Activity. Dimensions: Info, Activity. Versions list: Activity.
+  The open panel's button has `data-active="true"`; a click on another button switches panels, a
+  click on the active one closes its panel (the URL `?panel=` does not follow).
 - Tooltips: MUI `.MuiTooltip-popper[role=tooltip] > .MuiTooltip-tooltip`, no aria link to the button.
 - Model builder: `testid-builder-save-button`, `testid-builder-bulk-dimensions` (Alt+E),
   `testid-builder-add-button-anywhere` (only visible on row hover) and its menu
@@ -119,14 +121,16 @@ Abacum releases.
   Header: `headerHeight` grid option 32 (set by Abacum, so only `setGridOption` changes it);
   `[data-testid="custom-column-header"]` is a `row-reverse` flex of two `.ag-header-cell-menu-button`
   (options, filter; opacity 0 until `.ag-header-active`) and `.ag-header-cell-label`.
-- Dataset Transform panel (`toolbar-rail-button-dataset-transform`; URL keeps `?panel=info`): steps are
+- Dataset Transform panel (`toolbar-rail-button-dataset-transform`; URL keeps `?panel=info`; the steps list
+  renders ~60–100 ms after the rail click): steps are
   `ul[data-rfd-droppable-id="transformations-dnd-list"] [data-rfd-draggable-id="<index>-<column>"]`
   (MUI `ListItemButton`, no testid); the selected one has `Mui-selected` and a check icon, the last
   step by default. `.click()` on a step selects it, highlights and scrolls to its column. Step
   menu (`aria-label="display more actions"`): Edit opens a modal dialog (Cancel / Continue), Delete.
   Add menu (`add-transformation-menu`): Apply formula, AI data cleaner, AI classifier. Transformed
   columns have an f chip in the header (`[aria-label="status-icon-container"]
-  [data-testid="testid-abax-chip"]` with `svg[data-testid="function-icon"]`); clicking it shows
+  [data-testid="status-icon-formula-chip"]` (a MuiAvatar; `testid-abax-chip` before Dec 2026) with
+  `svg[data-testid="function-icon"]`); clicking it shows
   the column in the panel header but does not move the list selection. Their headers are not
   sortable; source columns are.
 - Model pages: `/app/modules/...`. `<title>` lives in `<head>` and changes on in-app navigation.
