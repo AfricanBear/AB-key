@@ -239,6 +239,11 @@ CI (`.github/workflows/ci.yml`) runs `scripts/validate.ps1`, `npm test` and `scr
 
 ## Releases
 
+### v1.10.1
+
+- **Fix: f chip → transformation step works again.** Abacum renamed the f chip in dataset column headers (same look, new `data-testid`), so a click on it no longer selected the step. Both the new and the old chip are recognised.
+- **f chip opens the Transform panel.** A click on the f chip now opens the Transform panel when it is closed or another right panel (Info, Scheduler, Data usage, Activity) is open, and selects the column's step. With Transform already open it stays open and only the step changes.
+
 ### v1.10.0
 
 - **Reload hint after Save.** When Save on the Options page turns a feature on or off, a bar under Save lists those features and offers **Reload Abacum tabs** (asks first: unsaved changes in Abacum are lost). Tips and diagnostics apply without a reload, so they show no hint. × hides the bar.
