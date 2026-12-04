@@ -154,13 +154,13 @@
       page: "dataset",
       flag: "datasetTransformLinkEnabled",
       anchor: () => {
-        for (const chip of document.querySelectorAll('[aria-label="status-icon-container"] [data-testid="testid-abax-chip"]')) {
+        for (const chip of document.querySelectorAll('[aria-label="status-icon-container"] :is([data-testid="status-icon-formula-chip"], [data-testid="testid-abax-chip"])')) {
           if (chip.querySelector('[data-testid="function-icon"]') && visible(chip)) return chip;
         }
         return null;
       },
       title: "f → transformation step",
-      text: "With the Transform panel open, click f in a column header to select the step that writes this column."
+      text: "Click f in a column header to open the Transform panel at the step that writes this column."
     }
   ];
 })();
