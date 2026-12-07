@@ -62,14 +62,14 @@ Hovering a toolbar button or a navigation link shows its hotkey in the tooltip.
 
 **Datasets**
 
-- Sum, count and average of the selected cells in the Viewer.
+- Count, Sum, Avg, Min and Max of the selected cells in the Viewer; click a value to copy it.
 - Pin data columns in the Viewer.
 - Two-row column headers in the Viewer.
 - Clicking the f chip in a transformed column's header opens the Transform panel at its transformation step.
 
 ![Dataset Viewer with AB-key: selection sum, pinned columns, two-row headers and the f chip of a transformed column](docs/images/dataset-viewer.png)
 
-1. Sum, count and average of the selected cells.
+1. Count, Sum and Avg of the selected cells.
 2. Pinned columns: the pin button in the header (blue when pinned).
 3. Two-row headers: the column name on top, its buttons below.
 4. The f chip of a transformed column: a click opens the Transform panel at its step.
