@@ -32,7 +32,8 @@ answer in Russian; code, commits, PRs and repo docs are in English.
     formula word delete (`abacum-formula-keys.js` + `abacum-formula-keys-main.js`), f chip → transformation
     step (`abacum-dataset-transform-link.js`), model dimensions chips
     (`abacum-model-dimensions.js` + `abacum-model-dimensions-main.js`), model Save fix
-    (`abacum-model-save-fix.js` + `abacum-model-save-fix-main.js`). `*-main.js` run
+    (`abacum-model-save-fix.js` + `abacum-model-save-fix-main.js`), dataset code chip (`abacum-dataset-code.js` +
+    `abacum-dataset-code-main.js`). `*-main.js` run
     in `"world": "MAIN"`: no `chrome.*` there, talk via `CustomEvent` with JSON detail or an
     attribute on `<html>`.
 - `src/shared/config-schema.js` — defaults + migrations (schema v11). Changing defaults of a shipped
@@ -130,6 +131,14 @@ Abacum releases.
   (`dateFrom: "YYYY-MM-DD 00:00:00"`); `setFilterModel` reloads rows through Abacum's server.
   The server ignores `notEqual` (all rows come back), so exclusion works only via a value list.
   Raw rows are read-only; manual rows (Adjustments) edit on double click.
+- Dataset code (internal name formulas use, e.g. `SALES_EU`, `DATASET_CODE_6`): set when the
+  dataset is created, **not derived from the name**, shown nowhere in Abacum's DOM. It is in the Redux
+  store (page world): the react-redux `Provider`'s `store` prop ~4 fibers below
+  `#root.__reactContainer$…`; `getState().datasetManager.dataset` = `{ id, name, code, … }` (the store
+  may still hold the previous dataset right after navigation — compare `id` with the URL).
+- Right drawer header (`toolbar-drawer` → first child, a column flex): name `span`, then a flex row
+  (gap 8px) with `[data-testid="dataset-panel-header-dataset-chip"]` ("Dataset", 24px, radius 4px) and
+  "Snapshot"; the same header shows in Info, Scheduler and Transform.
 - Dataset Transform panel (`toolbar-rail-button-dataset-transform`; URL keeps `?panel=info`; the steps list
   renders ~60–100 ms after the rail click): steps are
   `ul[data-rfd-droppable-id="transformations-dnd-list"] [data-rfd-draggable-id="<index>-<column>"]`

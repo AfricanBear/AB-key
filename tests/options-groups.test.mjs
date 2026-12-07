@@ -15,7 +15,8 @@ const EXPECTED_GROUPS = {
     "datasetPinColumnsEnabled",
     "datasetTwoRowHeaderEnabled",
     "datasetTransformLinkEnabled",
-    "datasetCellFilterEnabled"
+    "datasetCellFilterEnabled",
+    "datasetCodeEnabled"
   ],
   Guide: ["guideEnabled", "guideOnlyNew"],
   Advanced: ["diagnosticsEnabled"]

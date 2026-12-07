@@ -67,6 +67,7 @@ Hovering a toolbar button or a navigation link shows its hotkey in the tooltip.
 - Two-row column headers in the Viewer.
 - Clicking the f chip in a transformed column's header opens the Transform panel at its transformation step.
 - Alt+click a cell in the Viewer to filter its column by that value (Alt+Shift+click excludes a text value).
+- The internal dataset name (the one formulas use) next to the dataset name in the right panel; click to copy.
 
 ![Dataset Viewer with AB-key: selection sum, pinned columns, two-row headers and the f chip of a transformed column](docs/images/dataset-viewer.png)
 
@@ -239,6 +240,10 @@ CI (`.github/workflows/ci.yml`) runs `scripts/validate.ps1`, `npm test` and `scr
 - `./scripts/package.ps1 -Target opera` — Opera-labeled zip.
 
 ## Releases
+
+### v1.13.0
+
+- **Internal dataset name in the panel header** (Options → Features, on by default). Formulas refer to a dataset by its internal name (e.g. `DATASET_CODE_6`), which is set when the dataset is created and Abacum shows nowhere. AB-key adds it as a chip next to the "Dataset" chip in the header of the Info, Scheduler and Transform panels; click it to copy. It is read from what Abacum has already loaded, without extra requests. A guide tip points at it.
 
 ### v1.12.0
 

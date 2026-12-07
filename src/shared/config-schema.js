@@ -307,6 +307,7 @@ export const DEFAULT_CONFIG = {
   formulaWordDeleteEnabled: true,
   datasetTransformLinkEnabled: true,
   datasetCellFilterEnabled: true,
+  datasetCodeEnabled: true,
   unsavedVariableDeleteFixEnabled: true,
   modelDimensionsEnabled: true,
   // AB-key guide (src/content/ab-key-guide.js): tips at the buttons, and whether to show only
@@ -607,6 +608,7 @@ export function migrateConfig(rawConfig) {
   if (typeof next.formulaWordDeleteEnabled !== "boolean") next.formulaWordDeleteEnabled = DEFAULT_CONFIG.formulaWordDeleteEnabled;
   if (typeof next.datasetTransformLinkEnabled !== "boolean") next.datasetTransformLinkEnabled = DEFAULT_CONFIG.datasetTransformLinkEnabled;
   if (typeof next.datasetCellFilterEnabled !== "boolean") next.datasetCellFilterEnabled = DEFAULT_CONFIG.datasetCellFilterEnabled;
+  if (typeof next.datasetCodeEnabled !== "boolean") next.datasetCodeEnabled = DEFAULT_CONFIG.datasetCodeEnabled;
   if (typeof next.modelDimensionsEnabled !== "boolean") next.modelDimensionsEnabled = DEFAULT_CONFIG.modelDimensionsEnabled;
   if (typeof next.unsavedVariableDeleteFixEnabled !== "boolean") {
     next.unsavedVariableDeleteFixEnabled = DEFAULT_CONFIG.unsavedVariableDeleteFixEnabled;
