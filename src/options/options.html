@@ -130,6 +130,14 @@
                 <span class="toggle-hint">Abacum shows this icon on columns made by a transformation. Clicking it opens the Transform panel (if another panel is open or none) and selects the last step that writes that column. The icon gets a hover state and a tooltip, so it looks clickable.</span>
               </span>
             </label>
+
+            <label class="toggle-row">
+              <input type="checkbox" id="datasetCellFilterEnabled" />
+              <span class="toggle-body">
+                <span class="toggle-text">Alt+click a cell in dataset Viewer to filter by its value</span>
+                <span class="toggle-hint">Alt+click filters the column to that value (an empty cell: to empty values); Alt+click the same value again to remove the filter. Alt+Shift+click excludes the value in text columns. Other columns' filters stay.</span>
+              </span>
+            </label>
           </fieldset>
 
           <fieldset class="feature-group">

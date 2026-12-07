@@ -125,6 +125,11 @@ Abacum releases.
   Header: `headerHeight` grid option 32 (set by Abacum, so only `setGridOption` changes it);
   `[data-testid="custom-column-header"]` is a `row-reverse` flex of two `.ag-header-cell-menu-button`
   (options, filter; opacity 0 until `.ag-header-active`) and `.ag-header-cell-label`.
+  Filters: text columns `agSetColumnFilter` (values from the server, `getFilterValues()` on the
+  filter instance; `null` = empty), numbers `agNumberColumnFilter`, dates `agDateColumnFilter`
+  (`dateFrom: "YYYY-MM-DD 00:00:00"`); `setFilterModel` reloads rows through Abacum's server.
+  The server ignores `notEqual` (all rows come back), so exclusion works only via a value list.
+  Raw rows are read-only; manual rows (Adjustments) edit on double click.
 - Dataset Transform panel (`toolbar-rail-button-dataset-transform`; URL keeps `?panel=info`; the steps list
   renders ~60–100 ms after the rail click): steps are
   `ul[data-rfd-droppable-id="transformations-dnd-list"] [data-rfd-draggable-id="<index>-<column>"]`

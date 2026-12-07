@@ -139,7 +139,7 @@ test("first visit of a model: welcome, then the general tips, then the model tip
 
 test("a dataset page shows the dataset tips, not the model ones", () => {
   const shown = ids(pick({ pathname: DATASET, state: { seen: ["welcome", "nav", "rail", "aiChat", "academy"], baseline: "1.8.0" } }));
-  assert.deepEqual(shown, ["datasetPin", "datasetSum", "datasetTransformLink"]);
+  assert.deepEqual(shown, ["datasetPin", "datasetSum", "datasetTransformLink", "datasetCellFilter"]);
 });
 
 test("a tip whose button is not on screen waits; the welcome card alone never opens a tour", () => {

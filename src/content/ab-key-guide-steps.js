@@ -161,6 +161,15 @@
       },
       title: "f → transformation step",
       text: "Click f in a column header to open the Transform panel at the step that writes this column."
+    },
+    {
+      id: "datasetCellFilter",
+      since: "1.12.0",
+      page: "dataset",
+      flag: "datasetCellFilterEnabled",
+      anchor: () => first(`${VIEWER} :is(.ag-grid-scrolling-container, .ag-center-cols-container) .ag-row[row-index="1"] .ag-cell`),
+      title: "Filter by a value",
+      text: "Alt+click a cell to show only rows with this value; Alt+click it again to remove the filter. Alt+Shift+click excludes a text value."
     }
   ];
 })();
