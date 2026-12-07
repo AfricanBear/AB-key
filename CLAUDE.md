@@ -112,6 +112,10 @@ Abacum releases.
   Cancel `testid-dbv-modal-cancel`, Apply `testid-dbv-modal-accept` (disabled while unchanged).
 - Datasets: data is in the **Viewer** tab; the URL stays `/app/datasets/<id>/manager`
   (`/viewer` is a 404). AG Grid range selection: `ag-cell-range-selected*`.
+- AG Grid containers (Abacum's grid since Dec 2026): rows in `.ag-grid-scrolling-container` (was
+  `.ag-center-cols-container`), vertical scroll on `.ag-grid-viewport` (was `.ag-body-viewport`),
+  pinned cells in `.ag-grid-pinned-left-cells` / `-right-cells`; `.ag-body-horizontal-scroll-viewport`
+  and the `ag-cell-range-selected*` classes are unchanged. Accept both names in selectors.
 - Dataset Viewer grid: `.ag-root-wrapper` with header `col-id="_abacum_type"` (pinned left, the
   Loads tab grid has none) and `_abacum_status` (pinned right); server-side row model. Data columns
   have `lockPinned: true`, the context menu is off and the column menu has only the filter tab.

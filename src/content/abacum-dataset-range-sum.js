@@ -2,9 +2,13 @@
 //
 // Abacum's dataset Viewer is an AG Grid with range selection but, unlike Models, shows no
 // Sum/Avg for selected cells. When two or more cells are selected this script shows a small
-// tooltip at the bottom-right of the selection: number of numeric values, Sum and Avg.
+// tooltip at the bottom-right of the selection: number of cells and of numbers among them, Sum,
+// Avg, Min and Max. A click on a value copies it (rounded as shown, no thousands separators).
 //
 // - Selected cells: AG Grid classes ag-cell-range-selected* (stable AG Grid API classes).
+// - Viewport and rows container: Abacum's AG Grid renamed them in Dec 2026
+//   (.ag-body-viewport → .ag-grid-viewport, .ag-center-cols-container → .ag-grid-scrolling-container);
+//   both names are accepted.
 // - Only datasets: pathname starts with /app/datasets (the Viewer tab does not change the URL).
 // - Values are parsed strictly: "13065.0", "-1,234.5" are numbers; dates ("2026-10-26"),
 //   text and empty cells are skipped.
@@ -20,12 +24,20 @@
   const CONFIG_KEY = "mv3ClickAutomation.config"; // keep in sync with src/shared/config-schema.js
   const TOOLTIP_ID = "ab-key-range-selection-tooltip";
   const DATASET_PATH = "/app/datasets";
+  const STYLE_ID = "ab-key-range-selection-style";
   const SELECTED_CELLS = ".ag-root .ag-cell[class*='ag-cell-range-selected']";
+  const VIEWPORT = ".ag-grid-viewport, .ag-body-viewport";
+  const RENDERED_ROWS = ".ag-grid-scrolling-container .ag-row[row-index], .ag-center-cols-container .ag-row[row-index]";
+  const COPY_ATTR = "data-ab-key-copy";
   const DEBOUNCE_MS = 60;
   const OFFSET_PX = 8;
+  const COPIED_MS = 1500;
 
   let enabled = true;
   let timer = null;
+  let current = null; // key of the shown summary, so a "Copied" mark sticks to its selection
+  let copied = null; // { key, text } of the last copied value
+  let copiedTimer = null;
 
   // ---------------------------------------------------------------------------
   // Pure helpers (exported for tests)
@@ -49,14 +61,22 @@
       cells: texts.length,
       count: numbers.length,
       sum,
-      avg: numbers.length ? sum / numbers.length : null
+      avg: numbers.length ? sum / numbers.length : null,
+      min: numbers.length ? Math.min(...numbers) : null,
+      max: numbers.length ? Math.max(...numbers) : null
     };
   }
 
+  const round2 = (value) => Math.round(value * 100) / 100;
+
   function formatNumber(value) {
     if (value === null || !Number.isFinite(value)) return "–";
-    const rounded = Math.round(value * 100) / 100;
-    return rounded.toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+    return round2(value).toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+  }
+
+  /** What a click copies: the shown value without thousands separators, so it pastes as a number. */
+  function copyText(value) {
+    return String(round2(value) + 0); // + 0 turns -0 into 0
   }
 
   // ---------------------------------------------------------------------------
@@ -76,9 +96,9 @@
   // while the grid can still scroll in that direction.
   function mayBePartial(cells) {
     const root = cells[0]?.closest?.(".ag-root");
-    const viewport = root?.querySelector(".ag-body-viewport");
+    const viewport = root?.querySelector(VIEWPORT);
     if (!root || !viewport) return false;
-    const rendered = Array.from(root.querySelectorAll(".ag-center-cols-container .ag-row[row-index]"))
+    const rendered = Array.from(root.querySelectorAll(RENDERED_ROWS))
       .map((row) => Number(row.getAttribute("row-index")))
       .filter(Number.isFinite);
     const selected = cells.map(rowIndexOf).filter((value) => value !== null);
@@ -107,7 +127,38 @@
     document.getElementById(TOOLTIP_ID)?.remove();
   }
 
-  function renderTooltip(summary, partial, anchor) {
+  function ensureStyle() {
+    if (document.getElementById(STYLE_ID)) return;
+    const style = document.createElement("style");
+    style.id = STYLE_ID;
+    style.textContent = `#${TOOLTIP_ID} [${COPY_ATTR}]:hover { text-decoration: underline; }`;
+    (document.head || document.body).appendChild(style);
+  }
+
+  // A value row: the tooltip ignores the pointer (cells under it stay clickable), these rows don't.
+  function valueRow(label, value, key) {
+    const text = copyText(value);
+    const mark = copied && copied.key === key && copied.text === text ? ' <span style="opacity:.7">Copied</span>' : "";
+    return `<div ${COPY_ATTR}="${text}" title="Click to copy" style="pointer-events:auto;cursor:pointer"><b>${label}</b> ${formatNumber(value)}${mark}</div>`;
+  }
+
+  function copyValue(event) {
+    const row = event.target?.closest?.(`[${COPY_ATTR}]`);
+    if (!row) return;
+    event.preventDefault?.();
+    const text = row.getAttribute(COPY_ATTR);
+    copied = { key: current, text };
+    if (copiedTimer) clearTimeout(copiedTimer);
+    copiedTimer = setTimeout(() => {
+      copiedTimer = null;
+      copied = null;
+      update();
+    }, COPIED_MS);
+    navigator.clipboard?.writeText(text).catch(() => {});
+    update();
+  }
+
+  function renderTooltip(summary, partial, anchor, key) {
     let tooltip = document.getElementById(TOOLTIP_ID);
     if (!tooltip) {
       tooltip = document.createElement("div");
@@ -126,14 +177,20 @@
         boxShadow: "0 4px 16px rgba(0, 0, 0, 0.25)",
         whiteSpace: "nowrap"
       });
+      // pointerdown is stopped so the grid keeps its focus and selection.
+      tooltip.addEventListener("pointerdown", (event) => event.stopPropagation?.());
+      tooltip.addEventListener("click", copyValue);
       document.body.appendChild(tooltip);
+      ensureStyle();
     }
 
-    const title = `${summary.count} selected value${summary.count === 1 ? "" : "s"}`;
+    const plural = (count, word) => `${count} ${word}${count === 1 ? "" : "s"}`;
     const lines = [
-      `<div style="opacity:.7">${title}</div>`,
-      `<div><b>Sum</b> ${formatNumber(summary.sum)}</div>`,
-      `<div><b>Avg</b> ${formatNumber(summary.avg)}</div>`
+      `<div style="opacity:.7">${plural(summary.cells, "cell")} · ${plural(summary.count, "number")}</div>`,
+      valueRow("Sum", summary.sum, key),
+      valueRow("Avg", summary.avg, key),
+      valueRow("Min", summary.min, key),
+      valueRow("Max", summary.max, key)
     ];
     if (partial) lines.push('<div style="opacity:.7">Visible rows only</div>');
     tooltip.innerHTML = lines.join("");
@@ -157,13 +214,15 @@
       hideTooltip();
       return;
     }
-    const summary = summarize(cells.map((cell) => cell.textContent));
+    const texts = cells.map((cell) => cell.textContent);
+    const summary = summarize(texts);
     const anchor = selectionRect(cells);
     if (!summary.count || !anchor) {
       hideTooltip();
       return;
     }
-    renderTooltip(summary, mayBePartial(cells), anchor);
+    current = texts.join("\u0001");
+    renderTooltip(summary, mayBePartial(cells), anchor, current);
   }
 
   function schedule() {
@@ -205,5 +264,5 @@
     schedule();
   });
 
-  globalThis.AbKeySelectionSum = Object.freeze({ parseNumber, summarize, formatNumber, update });
+  globalThis.AbKeySelectionSum = Object.freeze({ parseNumber, summarize, formatNumber, copyText, update });
 })();

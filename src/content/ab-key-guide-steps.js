@@ -144,9 +144,9 @@
       since: "0.8.0",
       page: "dataset",
       flag: "datasetSelectionSumEnabled",
-      anchor: () => first(`${VIEWER} .ag-center-cols-container .ag-cell`),
+      anchor: () => first(`${VIEWER} :is(.ag-grid-scrolling-container, .ag-center-cols-container) .ag-cell`),
       title: "Selection sum",
-      text: "Select two or more cells (click, then Shift+click) to see their count, Sum and Avg."
+      text: "Select two or more cells (click, then Shift+click) to see their count, Sum, Avg, Min and Max. Click a value to copy it."
     },
     {
       id: "datasetTransformLink",

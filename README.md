@@ -62,14 +62,14 @@ Hovering a toolbar button or a navigation link shows its hotkey in the tooltip.
 
 **Datasets**
 
-- Sum, count and average of the selected cells in the Viewer.
+- Count, Sum, Avg, Min and Max of the selected cells in the Viewer; click a value to copy it.
 - Pin data columns in the Viewer.
 - Two-row column headers in the Viewer.
 - Clicking the f chip in a transformed column's header opens the Transform panel at its transformation step.
 
 ![Dataset Viewer with AB-key: selection sum, pinned columns, two-row headers and the f chip of a transformed column](docs/images/dataset-viewer.png)
 
-1. Sum, count and average of the selected cells.
+1. Count, Sum and Avg of the selected cells.
 2. Pinned columns: the pin button in the header (blue when pinned).
 3. Two-row headers: the column name on top, its buttons below.
 4. The f chip of a transformed column: a click opens the Transform panel at its step.
@@ -238,6 +238,11 @@ CI (`.github/workflows/ci.yml`) runs `scripts/validate.ps1`, `npm test` and `scr
 - `./scripts/package.ps1 -Target opera` — Opera-labeled zip.
 
 ## Releases
+
+### v1.11.0
+
+- **Selection tooltip: Min, Max and copy.** In a dataset's Viewer the tooltip for selected cells now shows how many cells and how many numbers are selected ("21 cells · 14 numbers"), then Sum, Avg, **Min** and **Max**. Click a value to copy it as shown, without thousands separators, so it pastes as a number in Google Sheets or Excel; "Copied" appears next to it for a moment.
+- **Fix: "Visible rows only" works again.** Abacum renamed the table's scroll containers, so the warning that the sum covers only the loaded rows stopped showing (and so did the guide tip for the selection sum). Both the new and the old names are recognised.
 
 ### v1.10.1
 
