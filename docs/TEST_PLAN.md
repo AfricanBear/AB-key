@@ -114,7 +114,7 @@ When changing the config schema, add a migration test to `tests/config-migration
   - Step Edit dialog open: the header cannot be clicked; Cancel leaves Save disabled.
   - Off: the list selection does not move and no panel opens, no hover state, no new tooltips; switching applies to open tabs without reload.
   - Options: the toggle text shows the blue f icon.
-- Alt+click to filter by a value (Options → Features, on by default; dataset → Viewer tab):
+- Alt+click to filter by a value (v1.12.0; Options → Features, on by default; dataset → Viewer tab):
   - Alt+click a number cell: the column filter becomes "equals" that number, the header shows the filter icon, only matching rows load. Alt+click the same cell again: the filter is removed.
   - Alt+click a date cell: "equals" that day. Alt+click a text cell: the column's value list has only that value.
   - Alt+click an empty cell: text columns filter to empty values, number and date columns to "blank".

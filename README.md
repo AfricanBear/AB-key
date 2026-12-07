@@ -240,6 +240,10 @@ CI (`.github/workflows/ci.yml`) runs `scripts/validate.ps1`, `npm test` and `scr
 
 ## Releases
 
+### v1.12.0
+
+- **Alt+click a cell to filter by its value** (Options → Features, on by default). In a dataset's Viewer, Alt+click a cell and its column is filtered to that value: one value in the list for text columns, "equals" for numbers and dates, empty values for an empty cell. Alt+click the same value again to remove the filter; filters on other columns stay. Alt+Shift+click excludes a text value (all other values stay, empty ones too); Abacum does not support "not equal" for numbers and dates, so there it does nothing. A plain click and a double click work as before, so editing manual rows (e.g. Adjustments) is unchanged. A guide tip shows the gesture.
+
 ### v1.11.0
 
 - **Selection tooltip: Min, Max and copy.** In a dataset's Viewer the tooltip for selected cells now shows how many cells and how many numbers are selected ("21 cells · 14 numbers"), then Sum, Avg, **Min** and **Max**. Click a value to copy it as shown, without thousands separators, so it pastes as a number in Google Sheets or Excel; "Copied" appears next to it for a moment.
