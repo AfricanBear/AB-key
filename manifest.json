@@ -95,6 +95,17 @@
       "matches": ["*://*.abacum.io/*"],
       "js": ["src/content/abacum-dataset-transform-link.js"],
       "run_at": "document_idle"
+    },
+    {
+      "matches": ["*://*.abacum.io/*"],
+      "js": ["src/content/abacum-dataset-cell-filter.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["*://*.abacum.io/*"],
+      "js": ["src/content/abacum-dataset-cell-filter-main.js"],
+      "run_at": "document_idle",
+      "world": "MAIN"
     }
   ],
   "icons": {

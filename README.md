@@ -66,6 +66,7 @@ Hovering a toolbar button or a navigation link shows its hotkey in the tooltip.
 - Pin data columns in the Viewer.
 - Two-row column headers in the Viewer.
 - Clicking the f chip in a transformed column's header opens the Transform panel at its transformation step.
+- Alt+click a cell in the Viewer to filter its column by that value (Alt+Shift+click excludes a text value).
 
 ![Dataset Viewer with AB-key: selection sum, pinned columns, two-row headers and the f chip of a transformed column](docs/images/dataset-viewer.png)
 
