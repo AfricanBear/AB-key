@@ -42,7 +42,7 @@ When changing the config schema, add a migration test to `tests/config-migration
   - Dialog with a primary Save button open (e.g. dimensions modal): clicks Save in the dialog, not the builder Save behind it.
   - Other pages where Alt+S worked before: still works (fallback search).
 - Alt+A (hover a row so "+" is visible): opens the menu and clicks exactly "Create variable", never "Create group" / "Create section".
-- Selection sum in datasets (dataset → **Viewer** tab; the URL stays `/manager`):
+- Selection sum in datasets (v1.11.0: Min, Max, cells count, click to copy; dataset → **Viewer** tab; the URL stays `/manager`):
   - Select 2+ numeric cells (click, then Shift+click): tooltip shows "N cells · N numbers", Sum, Avg, Min and Max at the bottom-right of the selection.
   - Mixed selection with dates/text/empty cells: they count as cells, only numbers go into numbers, Sum, Avg, Min, Max.
   - Hover Sum / Avg / Min / Max: underlined, tooltip "Click to copy". Click: "Copied" next to it for ~1.5 s; paste into Google Sheets / Excel gives the number as shown, without thousands separators (e.g. 995080, 71077.14). The grid selection stays.

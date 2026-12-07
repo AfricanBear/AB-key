@@ -239,6 +239,11 @@ CI (`.github/workflows/ci.yml`) runs `scripts/validate.ps1`, `npm test` and `scr
 
 ## Releases
 
+### v1.11.0
+
+- **Selection tooltip: Min, Max and copy.** In a dataset's Viewer the tooltip for selected cells now shows how many cells and how many numbers are selected ("21 cells · 14 numbers"), then Sum, Avg, **Min** and **Max**. Click a value to copy it as shown, without thousands separators, so it pastes as a number in Google Sheets or Excel; "Copied" appears next to it for a moment.
+- **Fix: "Visible rows only" works again.** Abacum renamed the table's scroll containers, so the warning that the sum covers only the loaded rows stopped showing (and so did the guide tip for the selection sum). Both the new and the old names are recognised.
+
 ### v1.10.1
 
 - **Fix: f chip → transformation step works again.** Abacum renamed the f chip in dataset column headers (same look, new `data-testid`), so a click on it no longer selected the step. Both the new and the old chip are recognised.
