@@ -170,6 +170,15 @@
       anchor: () => first(`${VIEWER} :is(.ag-grid-scrolling-container, .ag-center-cols-container) .ag-row[row-index="1"] .ag-cell`),
       title: "Filter by a value",
       text: "Alt+click a cell to show only rows with this value; Alt+click it again to remove the filter. Alt+Shift+click excludes a text value."
+    },
+    {
+      id: "datasetCode",
+      since: "1.13.0",
+      page: "dataset",
+      flag: "datasetCodeEnabled",
+      anchor: () => first('[data-testid="toolbar-drawer"] .ab-key-dataset-code'),
+      title: "Internal dataset name",
+      text: "Formulas refer to a dataset by this name. Click it to copy."
     }
   ];
 })();

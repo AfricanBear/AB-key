@@ -122,6 +122,12 @@ When changing the config schema, add a migration test to `tests/config-migration
   - Filters on other columns stay; Abacum's filter menu shows the value set by AB-key, its Reset clears it.
   - A plain click (selection, selection sum), Shift+click and a double click (editing manual rows, e.g. Adjustments) work as before. Alt+click on the type and status columns and in the Loads tab does nothing.
   - Off: Alt+click is a plain click; switching applies to open tabs without reload.
+- Internal dataset name (v1.13.0; Options → Features, on by default; any dataset, right panel open):
+  - Info, Scheduler and Transform: a grey monospace chip with the code after "Dataset · Snapshot" (e.g. `DATASET_CODE_6` for a dataset whose name says nothing like it).
+  - Click: the code is in the clipboard, the chip says "Copied" for a second without changing width; the panel stays open.
+  - Go to another dataset in the app: the old code never shows under the new name; the new code appears once it loads.
+  - Close the panel and open it again: one chip, not two. Models and other pages: no chip.
+  - Off: the chip disappears from open tabs without reload; on again: it comes back.
 - Left navigation (Alt+Shift+1–9, any Abacum page):
   - Alt+Shift+1 Spaces, 2 Models, 3 Versions, 4 Dimensions, 5 Datasets, 6 Integrations (order as in the sidebar after Library).
   - Alt+Shift+7–9 do nothing while there are only six links; "More" is never opened.
